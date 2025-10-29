@@ -1,0 +1,50 @@
+═══════════════════════════════════════════════════════════════════════════
+  PRINT BRAIN - ONE-COMMAND INSTALLATION
+═══════════════════════════════════════════════════════════════════════════
+
+STEP 1: Open PowerShell as Administrator
+   - Right-click PowerShell
+   - Select "Run as Administrator"
+
+STEP 2: Copy and paste this command:
+
+   iwr -useb https://raw.githubusercontent.com/YOUR-USERNAME/YOUR-REPO/main/print-brain/install.ps1 | iex
+
+   (Replace YOUR-USERNAME/YOUR-REPO with your actual GitHub repository)
+
+STEP 3: Follow the prompts
+   - Script will install Chocolatey, Python, and PDFtoPrinter
+   - Will ask if you want to create a scheduled task for auto-start
+   - Will ask if you want to start the service now
+
+DONE! 🎉
+
+═══════════════════════════════════════════════════════════════════════════
+
+MULTIPLE PRINTERS SETUP:
+
+If you have multiple printers, run the installer multiple times with 
+different settings:
+
+   # Small printer (3x1 labels)
+   .\install.ps1 -Port 3001 -LabelSize "3x1" -InstallDir "C:\print-brain-small"
+
+   # Medium printer (102x51mm labels)
+   .\install.ps1 -Port 3002 -LabelSize "102x51mm" -InstallDir "C:\print-brain-medium"
+
+   # Large printer (4x6.25 labels)
+   .\install.ps1 -Port 3003 -LabelSize "4x6.25" -InstallDir "C:\print-brain-large"
+
+═══════════════════════════════════════════════════════════════════════════
+
+VERIFY INSTALLATION:
+
+After installation, open a browser and go to:
+   http://localhost:3001
+
+You should see JSON with service status.
+
+═══════════════════════════════════════════════════════════════════════════
+
+For detailed documentation, see INSTALL.md
+
